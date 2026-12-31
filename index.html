@@ -49,6 +49,7 @@
       </a>
 
       <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <span class="nav-glider" id="nav-glider" aria-hidden="true"></span>
         <a href="#about" class="nav-link">عني</a>
         <a href="#portfolio" class="nav-link">أعمالي</a>
         <a href="#services" class="nav-link">الخدمات</a>
@@ -57,11 +58,30 @@
       </nav>
 
       <div class="navbar__actions">
+        <button
+          type="button"
+          class="icon-action-btn"
+          id="quick-menu-btn"
+          aria-expanded="false"
+          aria-controls="quick-menu"
+          aria-label="قائمة المشاركة والتواصل السريع"
+          title="مشاركة سريعة"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+        </button>
+
         <a
           href="https://wa.me/201010654178"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn--nav"
+          data-magnetic
         >
           <svg class="icon icon--wa" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -84,6 +104,38 @@
           <span></span>
           <span></span>
         </button>
+
+        <!-- Origin-Aware Quick Share / Actions Menu -->
+        <div class="origin-menu" id="quick-menu" role="menu" hidden>
+          <button type="button" class="origin-menu__item" id="copy-site-link" role="menuitem">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>نسخ رابط الصفحة</span>
+          </button>
+          <a href="https://wa.me/201010654178" target="_blank" rel="noopener noreferrer" class="origin-menu__item" role="menuitem">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>مراسلة واتساب</span>
+          </a>
+          <a href="mailto:abd8lrahmen@gmail.com" class="origin-menu__item" role="menuitem">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>إرسال بريد إلكتروني</span>
+          </a>
+          <a href="assets/Abdalrhman-Media-Kit-2026.pdf" download="Abdalrhman-Media-Kit-2026.pdf" class="origin-menu__item" role="menuitem">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>تحميل <bdi dir="ltr">PDF Media Kit</bdi></span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -151,7 +203,7 @@
           </p>
 
           <div class="hero__cta-group">
-            <a href="#portfolio" class="btn btn--primary btn--lg">
+            <a href="#portfolio" class="btn btn--primary btn--lg" data-magnetic>
               <span>شاهد أعمالي</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 5v14M5 12l7 7 7-7" />
@@ -163,6 +215,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--secondary btn--lg"
+              data-magnetic
             >
               <svg class="icon icon--wa" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -176,14 +229,21 @@
             <a
               href="assets/Abdalrhman-Media-Kit-2026.pdf"
               download="Abdalrhman-Media-Kit-2026.pdf"
-              class="btn btn--pdf btn--lg"
+              class="btn btn--pdf btn--lg btn--progress"
+              data-progress-download
             >
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>تحميل <bdi dir="ltr">Media Kit (PDF)</bdi></span>
+              <span class="btn-progress__fill" aria-hidden="true"></span>
+              <span class="btn-progress__content">
+                <svg class="icon btn-progress__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <svg class="icon btn-progress__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span class="btn-progress__label">تحميل <bdi dir="ltr">Media Kit (PDF)</bdi></span>
+              </span>
             </a>
           </div>
 
@@ -490,24 +550,65 @@
           </p>
         </div>
 
-        <!-- Category Filters -->
-        <div class="filter-bar reveal" role="tablist" aria-label="تصفية الأعمال حسب الفئة">
-          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
-            <span>الكل</span>
-            <span class="filter-count" data-count-for="all">10</span>
-          </button>
-          <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">
-            <span>إعلانات <bdi dir="ltr">AI</bdi></span>
-            <span class="filter-count" data-count-for="ai">3</span>
-          </button>
-          <button type="button" class="filter-pill" data-filter="tech" role="tab" aria-selected="false">
-            <span>مراجعات تقنية</span>
-            <span class="filter-count" data-count-for="tech">4</span>
-          </button>
-          <button type="button" class="filter-pill" data-filter="creators" role="tab" aria-selected="false">
-            <span>محتوى صناع المحتوى</span>
-            <span class="filter-count" data-count-for="creators">3</span>
-          </button>
+        <!-- Portfolio Controls: Gliding Filter Tabs + Expandable Search -->
+        <div class="portfolio-controls reveal">
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="تصفية الأعمال حسب الفئة">
+            <span class="tab-glider" id="filter-glider" aria-hidden="true"></span>
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+              <span>الكل</span>
+              <span class="filter-count" data-count-for="all">10</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">
+              <span>إعلانات <bdi dir="ltr">AI</bdi></span>
+              <span class="filter-count" data-count-for="ai">3</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="tech" role="tab" aria-selected="false">
+              <span>مراجعات تقنية</span>
+              <span class="filter-count" data-count-for="tech">4</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="creators" role="tab" aria-selected="false">
+              <span>محتوى صناع المحتوى</span>
+              <span class="filter-count" data-count-for="creators">3</span>
+            </button>
+          </div>
+
+          <div class="search-expand" id="portfolio-search-wrap">
+            <button
+              type="button"
+              class="search-expand__toggle"
+              id="portfolio-search-toggle"
+              aria-expanded="false"
+              aria-controls="portfolio-search-input"
+              aria-label="ابحث في الأعمال"
+              title="بحث"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </button>
+            <input
+              type="search"
+              class="search-expand__input"
+              id="portfolio-search-input"
+              placeholder="ابحث بالمنتج أو الفئة..."
+              aria-label="ابحث في الأعمال"
+              autocomplete="off"
+              tabindex="-1"
+            />
+            <button
+              type="button"
+              class="search-expand__clear"
+              id="portfolio-search-clear"
+              aria-label="مسح البحث"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- Portfolio Cards rendered dynamically from PORTFOLIO_ITEMS in script.js
@@ -521,6 +622,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--primary btn--lg portfolio-drive-cta"
+            data-magnetic
           >
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
@@ -964,6 +1066,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="contact-chip contact-chip--primary"
+                data-magnetic
               >
                 <svg class="icon icon--wa" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -986,17 +1089,24 @@
                 </a>
                 <button
                   type="button"
-                  class="copy-btn"
+                  class="copy-btn copy-btn--hold"
                   id="copy-email"
                   data-copy="abd8lrahmen@gmail.com"
-                  aria-label="نسخ البريد الإلكتروني"
-                  title="نسخ البريد الإلكتروني"
+                  data-hold-duration="650"
+                  aria-label="اضغط مطوّلاً لنسخ البريد الإلكتروني"
+                  title="اضغط مطوّلاً لنسخ البريد الإلكتروني"
                 >
-                  <svg class="icon copy-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
-                  <span class="copy-btn__text">نسخ</span>
+                  <span class="hold-fill" aria-hidden="true"></span>
+                  <span class="copy-btn__inner">
+                    <svg class="icon copy-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <svg class="icon copy-btn__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span class="copy-btn__text">اضغط مطوّلاً للنسخ</span>
+                  </span>
                 </button>
               </div>
             </div>
@@ -1063,6 +1173,9 @@
       </div>
     </div>
   </footer>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
 </body>
